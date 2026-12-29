@@ -171,8 +171,8 @@ h1 {
     top: calc(64px + anchor(bottom));
     bottom: calc(2 * 64px + anchor(top) - round(up, anchor(top), 64px));
 
-    left: calc(2 * 64px + anchor(left) - round(up, anchor(left), 64px));
-    right: calc(2 * 64px + anchor(right) - round(up, anchor(right), 64px));
+    left: calc(min(anchor(left), 2 * 64px + anchor(left) - round(up, anchor(left), 64px)));
+    right: calc(min(anchor(right), 2 * 64px + anchor(right) - round(up, anchor(right), 64px)));
 
     padding: 0 16px;
 
@@ -192,13 +192,10 @@ h1 {
     align-items: center;
 }
 
-@media (width <= 576px) {
+@media (width <= 576px) or (height <= 448px) {
     .SimplePage {
         top: anchor(bottom);
         bottom: calc(64px + anchor(top) - round(up, anchor(top), 64px));
-
-        left: anchor(left);
-        right: anchor(right);
     }
 
     .BottomMenu {
