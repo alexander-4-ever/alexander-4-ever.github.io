@@ -178,7 +178,7 @@ h1 {
 
     overflow-y: auto;
     scrollbar-width: thin;
-    scrollbar-color: lightgray #f9f9fe;
+    scrollbar-color: lightgray transparent;
 
     backdrop-filter: sepia(5%);
 }
